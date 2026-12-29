@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Launcherfay — Minimal Android Launcher</title>
+    <meta name="description" content="A minimalistic Android launcher that organizes apps into named spaces. Open source, no ads, no tracking.">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #0d1117; color: #c9d1d9; line-height: 1.6; }
+        .container { max-width: 960px; margin: 0 auto; padding: 0 20px; }
+        
+        header { padding: 60px 0 40px; text-align: center; }
+        header h1 { font-size: 2.8em; color: #58a6ff; margin-bottom: 12px; }
+        header p { font-size: 1.15em; color: #8b949e; max-width: 600px; margin: 0 auto; }
+        .badges { margin-top: 20px; }
+        .badges img { height: 24px; margin: 4px; vertical-align: middle; }
+        
+        .screenshots { padding: 40px 0; }
+        .screenshots h2 { text-align: center; margin-bottom: 24px; color: #f0f6fc; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; }
+        .grid img { width: 100%; border-radius: 12px; border: 1px solid #30363d; box-shadow: 0 4px 16px rgba(0,0,0,0.4); }
+        .grid figcaption { text-align: center; font-size: 0.9em; color: #8b949e; margin-top: 6px; }
+        
+        .features { padding: 40px 0; }
+        .features h2 { text-align: center; margin-bottom: 24px; color: #f0f6fc; }
+        .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
+        .feature { background: #161b22; border: 1px solid #30363d; border-radius: 12px; padding: 20px; }
+        .feature h3 { color: #58a6ff; margin-bottom: 8px; font-size: 1.1em; }
+        .feature p { color: #8b949e; font-size: 0.95em; }
+        
+        .cta { padding: 40px 0 60px; text-align: center; }
+        .cta h2 { margin-bottom: 20px; color: #f0f6fc; }
+        .btn {
+            display: inline-block; padding: 14px 32px; border-radius: 8px;
+            text-decoration: none; font-weight: 600; font-size: 1.05em;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .btn:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(88,166,255,0.3); }
+        .btn-primary { background: #238636; color: #fff; margin-right: 12px; }
+        .btn-secondary { background: #21262d; color: #c9d1d9; border: 1px solid #30363d; }
+        .btn-secondary:hover { background: #30363d; }
+        
+        .links { padding: 20px 0 40px; text-align: center; }
+        .links a { color: #58a6ff; text-decoration: none; margin: 0 12px; font-size: 1em; }
+        .links a:hover { text-decoration: underline; }
+        
+        footer { padding: 20px 0; text-align: center; color: #484f58; font-size: 0.85em; border-top: 1px solid #21262d; }
+        footer a { color: #58a6ff; text-decoration: none; }
+        
+        @media (max-width: 600px) {
+            header h1 { font-size: 2em; }
+            .grid { grid-template-columns: repeat(2, 1fr); }
+            .features-grid { grid-template-columns: 1fr; }
+            .btn { display: block; width: 100%; margin: 10px 0; }
+            .btn-primary { margin-right: 0; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Launcherfay</h1>
+            <p>A minimalistic Android launcher that organizes apps into named <strong>spaces</strong>. Open source, no ads, no tracking, no Google Play Services.</p>
+            <div class="badges">
+                <img src="https://img.shields.io/badge/Kotlin-2.2.10-purple?logo=kotlin" alt="Kotlin">
+                <img src="https://img.shields.io/badge/Compose-2026.08.00-blue?logo=jetpackcompose" alt="Compose">
+                <img src="https://img.shields.io/badge/API-26%2B-brightgreen" alt="Min SDK">
+                <img src="https://img.shields.io/github/license/kaskolive/launcherfay" alt="License">
+            </div>
+        </header>
+
+        <section class="screenshots">
+            <h2>Screenshots</h2>
+            <div class="grid">
+                <figure>
+                    <img src="screenshots/home.png" alt="Home screen" loading="lazy">
+                    <figcaption>Home — spaces list</figcaption>
+                </figure>
+                <figure>
+                    <img src="screenshots/active_space.png" alt="Active space" loading="lazy">
+                    <figcaption>Active space with apps</figcaption>
+                </figure>
+                <figure>
+                    <img src="screenshots/settings.png" alt="Settings" loading="lazy">
+                    <figcaption>Settings</figcaption>
+                </figure>
+                <figure>
+                    <img src="screenshots/floating_button.png" alt="Floating button" loading="lazy">
+                    <figcaption>Floating overlay button</figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <section class="features">
+            <h2>Features</h2>
+            <div class="features-grid">
+                <div class="feature">
+                    <h3>🗂️ Spaces</h3>
+                    <p>Create named spaces for work, games, finance &mdash; each with its own set of apps. Reorder and delete them freely.</p>
+                </div>
+                <div class="feature">
+                    <h3>🎯 Floating Button</h3>
+                    <p>A semi-transparent &ldquo;Launcherfay&rdquo; overlay button appears when a space is active. Tap it to return from any app. Drag it if it gets in the way.</p>
+                </div>
+                <div class="feature">
+                    <h3>🔔 Persistent Notification</h3>
+                    <p>The active space name is shown in the notification shade. Tap to open the launcher with that space preselected.</p>
+                </div>
+                <div class="feature">
+                    <h3>📋 Recent Stack</h3>
+                    <p>Recently launched apps appear below the active space for quick relaunch &mdash; no need to scroll through the full list.</p>
+                </div>
+                <div class="feature">
+                    <h3>🔍 Search</h3>
+                    <p>Filter spaces by name directly from the home screen. Find what you need instantly.</p>
+                </div>
+                <div class="feature">
+                    <h3>⚙️ Settings</h3>
+                    <p>Toggle the floating button on or off, and check permission status, all from the gear icon on the home screen.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="cta">
+            <h2>Try it on your device</h2>
+            <a href="https://github.com/kaskolive/launcherfay/releases/latest" class="btn btn-primary">Download APK</a>
+            <a href="#" class="btn btn-secondary" onclick="alert('1. Allow installation from unknown sources\n2. Open the downloaded APK\n3. Tap Install\n4. Set Launcherfay as your default home app')">How to Install</a>
+        </section>
+
+        <div class="links">
+            <a href="https://github.com/kaskolive/launcherfay">GitHub Repository</a>
+            <a href="https://github.com/kaskolive/launcherfay/releases">Releases</a>
+            <a href="https://github.com/kaskolive/launcherfay/issues">Report an Issue</a>
+        </div>
+
+        <footer>
+            <p>Launcherfay is open source under the <a href="https://github.com/kaskolive/launcherfay/blob/main/LICENSE">Apache 2.0 License</a>.</p>
+        </footer>
+    </div>
+</body>
+</html>

@@ -1,0 +1,7 @@
+<resources>
+    <string name="app_name">Launcherfay</string>
+    <string name="action_prostranstvo">Spaces</string>
+    <string name="home">Home</string>
+    <string name="notification_channel_name">Активное пространство</string>
+    <string name="notification_channel_description">Показывает текущее активное пространство лаунчера</string>
+</resources>
